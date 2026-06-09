@@ -245,10 +245,13 @@ def init_git(base_path: Path):
 
 
 def main():
+    # 默认 schema 路径：相对于本脚本所在目录的上级 schemas/LUMENWIKI.md
+    default_schema = Path(__file__).resolve().parent.parent / "schemas" / "LUMENWIKI.md"
+    
     parser = argparse.ArgumentParser(description="初始化 LumenWiki 知识库")
     parser.add_argument("--name", default="LumenWiki", help="知识库名称")
     parser.add_argument("--path", required=True, help="知识库路径")
-    parser.add_argument("--schema", default="schemas/LUMENWIKI.md", help="schema 文件路径")
+    parser.add_argument("--schema", default=str(default_schema), help="schema 文件路径（默认相对于脚本位置）")
     parser.add_argument("--no-git", action="store_true", help="不初始化 git")
     
     args = parser.parse_args()

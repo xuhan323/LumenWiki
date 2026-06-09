@@ -1,5 +1,7 @@
 # 注意力机制 (Attention Mechanism)
 
+> **示例文件** — 展示 Concept 页的典型结构。包含概念定义、变体分类、关联 Sources 表格和交叉引用。`[[wiki-link]]` 语法兼容 Obsidian。
+
 > 一种让模型在处理序列时动态关注不同位置的技术，是 Transformer 架构的核心组件。
 
 ## 定义

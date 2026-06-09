@@ -28,18 +28,7 @@
 
 ### Q: 如何开始？
 
-**A:**
-```bash
-# 1. 克隆仓库
-git clone https://github.com/your-username/lumenwiki.git
-
-# 2. 初始化你的知识库
-python skills/init_vault.py --path ~/LumenWiki
-
-# 3. 配置 LLM Agent（将 schemas/LUMENWIKI.md 作为系统提示词）
-
-# 4. 开始摄取文献
-```
+**A:** 请参考 [README 快速开始](../README.md#quick-start) 章节，4 步即可上手。
 
 ### Q: 一个项目应该多大？
 
@@ -58,22 +47,7 @@ python skills/init_vault.py --path ~/LumenWiki
 
 ### Q: 影响因子怎么算？
 
-**A:**
-```
-个人影响因子 = 初始来源权重 + 引用次数 × 0.5 + 验证加成 - 错误惩罚
-
-初始值:
-- 顶会论文: 5.0
-- 期刊论文: 7.5
-- 预印本: 1.5
-- 博客: 0.5
-- 书籍: 2.5
-
-动态更新:
-- Review 验证通过: +0.5
-- 被 Synthesis 引用: +1.0
-- 发现错误: -2.0
-```
+**A:** 详细公式与规则见 [LUMENWIKI.md — 个人影响因子](../schemas/LUMENWIKI.md#个人影响因子)。简单来说，每篇 Sources 根据来源类型获得初始权重（如顶会 5.0、期刊 7.5），之后通过引用次数、Review 验证和错误惩罚动态调整。
 
 ## 技术问题
 
@@ -96,7 +70,7 @@ python skills/init_vault.py --path ~/LumenWiki
 **A:**
 ```bash
 # Git 备份
-git remote add backup git@github.com:your-username/private-lumenwiki.git
+git remote add backup git@github.com:<your-username>/private-lumenwiki.git
 git push backup main
 
 # 或者本地备份
@@ -173,11 +147,7 @@ python skills/impact_factor.py --report
 
 ### Q: 如何贡献代码？
 
-**A:** 
-1. Fork 仓库
-2. 创建 feature 分支
-3. 提交 PR
-4. 描述你的改进
+**A:** 请参考 [CONTRIBUTING.md](../CONTRIBUTING.md)，包含详细的贡献流程和代码规范。
 
 ### Q: 有路线图吗？
 

@@ -1,241 +1,159 @@
-# LumenWiki 🔬
+# LumenWiki
 
-> **科研人员的第二大脑 —— 一个项目驱动的 LLM 知识库系统**
+> **A project-driven LLM knowledge base system for researchers.**
+>
+> **科研人员的 LLM 知识库系统 —— 项目驱动的知识编译与操作系统。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
----
-
-## 一句话介绍
-
-LumenWiki 是基于 [Andrej Karpathy 的 LLM-Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 理念，专为科研人员深度定制的**个人知识库系统**。它将知识管理从静态存档升级为**项目驱动的认知操作系统**。
+**[English](#english)** | **[中文](#中文)**
 
 ---
 
-## 核心特性
+## English
 
-### 🧠 四层知识编译体系
+LumenWiki is a personal knowledge base system built on [Andrej Karpathy's LLM-Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) concept, tailored for scientific researchers. It transforms knowledge management from static archiving into a **project-driven knowledge operating system** powered by LLMs.
 
-从原始文献到研究洞察，知识逐层提纯：
+### Core Highlights
 
-```
-Raw → Sources → Concepts → Synthesis
-```
+- **Four-layer knowledge compilation**: `Raw → Sources → Concepts → Synthesis` — knowledge is progressively distilled and cross-referenced.
+- **Personal Impact Factor**: Each source receives a dynamic credibility score; LLMs prioritize high-scoring content during queries.
+- **Five commands**: `Ingest`, `Query`, `Emerge`, `Review`, `Lint` — a complete knowledge lifecycle.
+- **Project-driven workspaces**: Each research project has its own space with experiment logs, timelines, and drafts.
+- **Plain Markdown + Git**: No vendor lock-in, fully local, deployable anywhere.
 
-- **Raw** — 原始文献（论文、文章、数据），不可变
-- **Sources** — 每篇文献的提炼页，附带**个人影响因子**
-- **Concepts** — 跨文献的概念综述
-- **Synthesis** — 跨领域综合洞察
-
-### 📁 项目驱动的工作空间
-
-每个研究项目拥有独立空间：
-
-```
-projects/
-├── _kanban.md          # 全局项目看板
-└── your-project/
-    ├── README.md       # 项目目标与背景
-    ├── experiment/     # 每日实验记录
-    ├── timeline.md     # 实验发展时间线
-    └── draft.md        # 灵感与待办
-```
-
-### ⚡ 五大命令（Commands）
-
-| 命令 | 方向 | 作用 |
-|------|------|------|
-| **Ingest** | — | 摄取新文献，生成 Sources，更新索引 |
-| **Query** | — | 智能查询，优先读取高价值内容 |
-| **Emerge** ⭐ | 自下而上 | 结合实验记录与 wiki 知识，升华生成 Synthesis |
-| **Review** ⭐ | 自上而下 | 逐层审查知识质量，更新影响因子 |
-| **Lint** | — | 健康检查：矛盾、死链、过时内容 |
-
-### 📊 个人影响因子系统 ⭐
-
-```
-个人影响因子 = 初始来源权重 + 引用次数 × 0.5 + 验证加成 - 错误惩罚
-```
-
-- 动态评分：验证通过加分，发现错误减分
-- 查询优先：LLM 优先读取高影响因子内容，提升效率
-
----
-
-## 快速开始
-
-### 1. 克隆模板
+### Quick Start
 
 ```bash
-git clone https://github.com/your-username/lumenwiki.git
+# 1. Clone this repo
+git clone https://github.com/xuhan323/lumenwiki.git
 cd lumenwiki
-```
 
-### 2. 初始化你的知识库
-
-```bash
-# 使用提供的初始化脚本
+# 2. Initialize your knowledge base
 python3 skills/init_vault.py --name "MyResearch" --path ~/LumenWiki
 
-# 或者手动复制模板
-cp -r templates/vault ~/LumenWiki
-cp schemas/LUMENWIKI.md ~/LumenWiki/LUMENWIKI.md
+# 3. Configure your LLM agent
+#    Use schemas/LUMENWIKI.md as your system prompt (e.g. CLAUDE.md)
+
+# 4. Start using
+#    Drop a paper into ~/LumenWiki/raw/, then tell your LLM:
+#    "Please ingest raw/papers/my-paper.pdf"
 ```
 
-### 3. 配置你的 LLM Agent
-
-将 `schemas/LUMENWIKI.md` 作为系统提示词（如 Claude Code 的 `CLAUDE.md` 或 Codex 的 `AGENTS.md`）。
-
-### 4. 开始摄取
-
-将论文、文章放入 `~/LumenWiki/raw/` 文件夹，然后：
+### Project Structure
 
 ```
-> 请摄取 raw/papers/my-paper.pdf
+lumenwiki/
+├── schemas/                   # Core configuration
+│   ├── LUMENWIKI.md           # Main system protocol (for LLM agents)
+│   ├── AGENTS.md              # Multi-agent collaboration config
+│   └── prompts/               # Detailed prompts per command
+├── skills/                    # Automation scripts (Python)
+├── templates/                 # Reusable page templates
+├── examples/                  # Sample pages
+└── docs/                      # In-depth documentation
+    ├── architecture.md        # System architecture
+    ├── workflow.md            # Workflow guide
+    └── faq.md                 # FAQ
 ```
 
-### 5. 记录实验
+### Documentation
 
-在 `~/LumenWiki/projects/your-project/experiment/` 下按日期记录：
+| Document | Description |
+|----------|-------------|
+| [Architecture](docs/architecture.md) | System architecture, data flows, and design principles |
+| [Workflow](docs/workflow.md) | Daily research workflow, project lifecycle, collaboration |
+| [FAQ](docs/faq.md) | Common questions, troubleshooting, roadmap |
+| [Agent Prompts](schemas/prompts/) | Detailed prompt templates for each command |
 
-```markdown
-# 2026-01-20 — 实验记录
+### Requirements
 
-## 今日目标
-测试 GNN 层数对分子性质预测的影响
+- Python 3.8+
+- A compatible LLM (Claude, GPT-4, Llama 3, etc. with 100k+ context recommended)
+- Git (for version control)
+- Optional: [Obsidian](https://obsidian.md) for graph view and wiki-link support
 
-## 结果
-| 层数 | MAE |
-|------|-----|
-| 2    | 0.45 |
-| 4    | 0.38 |
+### Acknowledgments
 
-## 结论
-6 层达到最佳性能。
-```
+- **Andrej Karpathy** — [LLM-Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
+- **Vannevar Bush** — Memex (1945)
+- **Niklas Luhmann** — Zettelkasten
 
-### 6. 升华与审查
-
-```
-> 请对 Project Alpha 执行 Emerge    # 自下而上总结
-> 请执行 Review                      # 自上而下审查
-```
-
----
-
-## 为什么科研人员需要 LumenWiki？
-
-| 痛点 | 解决方案 |
-|------|----------|
-| 读了很多论文但记不住 | Sources 自动提炼，Concepts 建立关联 |
-| 实验记录散落在各处 | Projects 统一管理，按日期归档 |
-| 做了实验但忘了为什么 | Emerge 自动升华实验为知识 |
-| 知识库质量无法保证 | Review 定期审查，影响因子量化可信度 |
-| 查询时模型读了一堆无关内容 | Synthesis 优先 + 影响因子排序 |
-| 多个项目进度难以跟踪 | 全局看板 + 项目 timeline |
-| 灵感随时来随时忘 | draft.md 随时记录 |
-
----
-
-## 与原始 LLM-Wiki 的区别
-
-| 特性 | LLM-Wiki | LumenWiki |
-|------|----------|------------|
-| 目标用户 | 通用 | **科研人员** |
-| 知识层级 | Raw → Wiki | **Raw → Sources → Concepts → Synthesis** |
-| 项目管理 | ❌ | ✅ 项目驱动工作空间 |
-| 实验记录 | ❌ | ✅ 每日实验归档 |
-| 知识升华 | ❌ | ✅ **Emerge 命令** |
-| 质量审查 | Lint | **Lint + Review 命令** |
-| 影响因子 | ❌ | ✅ **个人影响因子系统** |
-| 查询优化 | 索引 | **索引 + 影响因子优先级** |
-
----
-
-## 项目结构
-
-```
-lumenwiki/               # 本仓库（模板与工具）
-├── README.md                  # 本文件
-├── LICENSE                    # MIT 许可证
-├── schemas/                   # 核心配置文件
-│   ├── LUMENWIKI.md          # 主系统协议（给 LLM 的"岗位说明书"）
-│   ├── AGENTS.md              # 多 Agent 协作配置
-│   └── prompts/               # 各命令的详细提示词
-│       ├── ingest.md
-│       ├── query.md
-│       ├── emerge.md
-│       ├── review.md
-│       └── lint.md
-├── skills/                    # 自动化工具与脚本
-│   ├── init_vault.py          # 知识库初始化脚本
-│   ├── impact_factor.py       # 影响因子计算工具
-│   ├── kanban.py              # 看板管理工具
-│   ├── emerge.py              # Emerge 辅助脚本
-│   └── lint.py                # Lint 健康检查脚本
-├── templates/                 # 可复用的模板文件
-│   ├── source-template.md     # Sources 页模板
-│   ├── concept-template.md    # Concept 页模板
-│   ├── synthesis-template.md  # Synthesis 页模板
-│   └── experiment-template.md # 实验记录模板
-├── examples/                  # 使用示例
-│   ├── sample-source.md
-│   ├── sample-concept.md
-│   ├── sample-synthesis.md
-│   └── sample-experiment.md
-└── docs/                      # 文档
-    ├── architecture.md        # 架构设计文档
-    ├── workflow.md            # 工作流详解
-    └── faq.md                 # 常见问题
-```
-
-**你的个人知识库**（初始化后生成，不上传到 GitHub）：
-
-```
-~/LumenWiki/                  # 你的个人知识库（私有）
-├── LUMENWIKI.md              # 系统行为协议（从 schemas/ 复制）
-├── raw/                       # 原始资料（只读）
-│   ├── papers/
-│   ├── articles/
-│   └── assets/
-├── wiki/                      # LLM 维护的知识库
-│   ├── index.md
-│   ├── log.md
-│   ├── sources/
-│   ├── concepts/
-│   └── synthesis/
-└── projects/                  # 项目工作空间
-    ├── _kanban.md
-    └── */
-```
-
----
-
-## 技术栈
-
-| 组件 | 推荐 |
-|------|------|
-| 编辑器 | [Obsidian](https://obsidian.md/)（最佳图谱视图）/ VS Code |
-| 版本控制 | Git（本地私有仓库，可选） |
-| 搜索 | [qmd](https://github.com/tobi/qmd)（本地混合搜索） |
-| 自动化 | Python 脚本（skills/ 目录） |
-
----
-
-## 致谢
-
-- **Andrej Karpathy** — [LLM-Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 的核心理念
-- **Vannevar Bush** — Memex (1945) 的愿景
-- **Niklas Luhmann** — Zettelkasten 卡片盒笔记法
-
----
-
-## 许可证
+### License
 
 [MIT](LICENSE)
 
 ---
 
-> **如果 LumenWiki 对你有帮助，请给个 ⭐ Star！**
->
-> 欢迎提交 Issue 和 PR，一起打造科研人员的最佳知识库工具。
+## 中文
+
+LumenWiki 是基于 [Andrej Karpathy 的 LLM-Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 理念，专为科研人员深度定制的**个人知识库系统**。它将知识管理从静态存档升级为**项目驱动的知识操作系统**。
+
+### 核心亮点
+
+- **四层知识编译**: `Raw → Sources → Concepts → Synthesis` —— 知识逐层提纯、交叉引用。
+- **个人影响因子**: 每篇来源拥有动态可信度评分，LLM 查询时优先读取高分内容。
+- **五大命令**: `Ingest`（摄取）、`Query`（查询）、`Emerge`（升华）、`Review`（审查）、`Lint`（健康检查）—— 覆盖知识全生命周期。
+- **项目驱动工作空间**: 每个研究项目拥有独立空间，包含实验记录、时间线和草稿。
+- **纯 Markdown + Git**: 无厂商锁定，完全本地化，可部署在任何地方。
+
+### 快速开始
+
+```bash
+# 1. 克隆仓库
+git clone https://github.com/xuhan323/lumenwiki.git
+cd lumenwiki
+
+# 2. 初始化知识库
+python3 skills/init_vault.py --name "MyResearch" --path ~/LumenWiki
+
+# 3. 配置 LLM Agent
+#    将 schemas/LUMENWIKI.md 作为系统提示词（如 CLAUDE.md）
+
+# 4. 开始使用
+#    将论文放入 ~/LumenWiki/raw/，然后对 LLM 说：
+#    "请摄取 raw/papers/my-paper.pdf"
+```
+
+### 项目结构
+
+```
+lumenwiki/
+├── schemas/                   # 核心配置
+│   ├── LUMENWIKI.md           # 主系统协议（给 LLM Agent 的指令）
+│   ├── AGENTS.md              # 多 Agent 协作配置
+│   └── prompts/               # 各命令的详细提示词
+├── skills/                    # 自动化脚本（Python）
+├── templates/                 # 可复用页面模板
+├── examples/                  # 示例页面
+└── docs/                      # 详细文档
+    ├── architecture.md        # 系统架构
+    ├── workflow.md            # 工作流详解
+    └── faq.md                 # 常见问题
+```
+
+### 文档导航
+
+| 文档 | 说明 |
+|------|------|
+| [架构设计](docs/architecture.md) | 系统架构、数据流、设计原则 |
+| [工作流](docs/workflow.md) | 日常研究工作流、项目生命周期、多人协作 |
+| [常见问题](docs/faq.md) | 常见问题、故障排除、路线图 |
+| [Agent 提示词](schemas/prompts/) | 各命令的详细提示词模板 |
+
+### 环境要求
+
+- Python 3.8+
+- 兼容的 LLM（推荐 Claude、GPT-4、Llama 3 等，上下文窗口 100k+ tokens）
+- Git（用于版本控制）
+- 可选：[Obsidian](https://obsidian.md)（图谱视图与 wiki-link 支持）
+
+### 致谢
+
+- **Andrej Karpathy** — [LLM-Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 核心理念
+- **Vannevar Bush** — Memex (1945) 愿景
+- **Niklas Luhmann** — Zettelkasten 卡片盒笔记法
+
+### 许可证
+
+[MIT](LICENSE)

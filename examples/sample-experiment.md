@@ -1,5 +1,7 @@
 # 2026-01-20 — 实验记录
 
+> **示例文件** — 展示项目实验记录的典型结构。包含目标、设计、结果、结论和关联 Wiki 链接。文件位于 `projects/{project-name}/experiment/YYYY-MM-DD.md`。
+
 ## 今日目标
 测试不同序列长度下 Transformer 与 Mamba 的内存占用和准确率
 

@@ -8,6 +8,8 @@ type: "top_conference"
 impact_factor_initial: 5.0
 ---
 
+> **示例文件** — 展示 Ingest 命令生成的典型 Sources 页结构。包含 YAML frontmatter 元数据、核心内容提炼、影响因子和个人评价。`[[wiki-link]]` 语法兼容 Obsidian，用于交叉引用。
+
 # Attention Is All You Need
 
 ## 核心贡献

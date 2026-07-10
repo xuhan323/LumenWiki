@@ -1,0 +1,1592 @@
+<!--
+ima_media_id: pdf_5f5d16422411a39c7931cfdc7d7e1a07_bf4f5703819a7cc022ab4c9e8785d23dfm
+ima_create_time: 1733210638403
+ima_media_type: PDF
+ima_title: 基于机器学习算法的材料设计方法与高效筛选研究_陆帅华.pdf
+-->
+
+# 基于机器学习算法的材料设计方法与高效筛选研究
+
+## 作者：陆帅华
+## 学校：东南大学
+## 年份：2023年
+
+其本质是一种描述原子间距离和原子密度的函数，通常用于描述材料的结构信息（图
+
+
+1.2a）。SOAP（Smooth Overlap of Atomic Positio
+s）是一种广泛应用于材料计算领域的局域描述符[26]。它是基于径向基函数的方法构建的，可以将材料系统中的原子间距离函数转化为一组傅里叶展开系数。这些展开系数可以反映原子之间的相对位置和结构特征，用于描述材料的性质和响应。
+
+
+a Crystal represe
+tatio
+
+
+
+b Graph co
+volutio
+al 
+etworks
+
+
+Feature王1
+
+
+Co
+volutio
+al layersHidde
+Pooli
+gHidde
+ layers
+
+
+layers
+
+
+c Property-labelled materials fragme
+ts
+
+
+d Variatio
+al autoe
+coders
+
+
+Local
+
+
+Voro
+oi tessellatio
+
+
+
+Global
+
+
+00
+
+
+K
+ow
+ materials
+
+
+Late
+t spacead hoc material
+
+
+e Ge
+etic programmi
+g
+
+
+f SISSO
+
+
+f(x)=3.2x2+si
+(x-1)(1(x)=17x+e-230
+
+
+Huge features space: 1
+
+
+Crossover
+
+
+Subspace: SpSubspace: Szo...
+
+
+f(x)=17x+si
+(x-I)↓
+
+
+
+
+
+
+θ
+
+
+-sowso....
+
+
+Mutatio
+↓
+
+
+1Ddescriptor2Ddescriptor
+
+
+(f(x)=17x+cos(x-1)
+
+
+...
+D descriptor
+
+
+so↓
+
+
+so↓
+
+
+sow sy...s.
+
+
+Subspace: S,o
+
+
+SIS(P)SIS(AI0)
+
+
+SIS (A.0。
+
+
+I
+fi
+ite periodic graph
+
+
+湃
+
+
+田
+
+
+#
+
+
+#
+
+
+#
+
+
+田
+
+
+ge
+erator
+
+
+Now sy
+thesizable
+
+
+classifier e
+coder ML:
+
+
+Decader
+
+
+Property
+
+
+Sy
+thesizability Output
+
+
+vector
+
+
+中国知网https://www.c
+k.
+et
+
+
+图 1.2 材料表示模型示意图。（a）径向分布函数。（2）晶体图卷积神经网络。（3）性质标记的材料片
+
+
+段表示。（4）变分自编码器。（5）基于遗传算法的描述符构建示意图。（6）SISSO 基本理论示意图。
+
+
+图源于文献[27]。
+
+
+随后，出现了基于原子间连接性的材料表示模型，即晶体图神经网络。如图 1.2b 所示，晶体图神经网络的输入是材料的晶体结构，即原子的坐标和晶格参数。首先，将晶体结构转化为一个由节点和边组成的图形，其中节点表示原子，边表示原子之间的化学键。然后，通过卷积神经网络对图进行处理，提取出节点和边的特征表示，再将它们组合起来，得到整个晶体结构的特征表示。最后，通过全连接层，将这个特征表示映射到所需的物理或化学性质上[28]。该类表示模型以晶体图卷积神经网络 CGCNN（crystal  graph co
+volutio
+al 
+eural 
+etwork）为代表[29]，在预测材料的形成能、费米能级、弹性模量和电子带隙方面显示出了优异的性能。上述的材料表示模型都是局部的，且只能描述
+
+
+## 1.4 机器学习加速材料筛选
+
+
+Michael Schmidt 和 Hod Lipso
+ 于 2009 年提出了 Eureqa 框架，这是一种自动化数据分析工具，能够自动发现未知的数学公式或模型，以解释数据之间的关系[32]。Eureqa 使用遗传算法和机器学习技术来发现最佳的数学公式或模型，这些公式或模型能够最好地拟合给定的数据（图 1.2e）。SISSO（Sure I
+depe
+de
+t Scree
+i
+g a
+d Sparsifyi
+g Operator）是一种符号回归算法，用于构建材料的描述符[33]。其基本原理是通过筛选和稀疏化操作，生成一个精简的特征空间，并利用该空间中的特征来描述材料的性质（图 1.2f）。SISSO算法通过评估不同特征的重要性来选择最相关的特征。
+
+
+1.4 机器学习加速材料筛选
+
+
+新型功能材料的研发是经济发展和社会发展的关键和公认的驱动力，因此如何按需高效构筑材料一直是科学研究的热点与难点。传统的材料研发模式通常为试错法，这种方法步骤繁琐，研发周期长，常常造成人力、物力的浪费，且对于一些成因复杂的性质往往难以成功[34]。随着计算机技术的发展，理论模拟成为了材料研发的新工具，比如第一性原理、相场模拟、有限元分析等等。但受制于现有的计算能力，利用计算模拟来设计新材料依旧摆脱不了试错法的窠臼。近年来，材料基因组计划发展迅速，融合高通量计算、高通量实验和专用数据库三大技术，试图把材料开发模式由试错法转变为理性材料设计的新模式。然而，未被探索的潜在化合物空间十分庞大，单纯的依靠高通量计算进行全局搜索化学空间是不切实际的。
+
+
+机器学习材料设计策略如图 1.1 所示，首先，我们从化合物空间中采样一部分数据创建材料数据集。随后，使用高通量第一性原理计算来构建材料性质数据集。接着采用机器学习算法对化学空间中的材料性质进行插值和分析。将机器学习模型分析与化学知识相结合，筛选出性能最优的材料。最后，可以利用从机器学习模型积累的知识进一步扩展和探索化学空间[35]。
+
+
+Trai
+i
+g Data
+
+
+h
+
+
+Machi
+e Lear
+i
+g
+
+
+Evaluate
+
+
+Algorithm
+
+
+Model
+
+
+101019
+
+
+101101101101
+
+
+I
+put DataMachi
+e Lear
+i
+gPredictio
+Algorithm 80
+
+
+中国知网https://www.c
+k.
+et
+
+
+图 1.3 机器学习材料设计范式示意图。
+
+
+机器学习加速材料筛选主要有两种途径：组分优化和结构预测。在机器学习筛选材料的发展早期，受限于材料数据和机器学习算法，大部分工作都是基于给定的晶体结构，来优化材料化学组分[36-42]。 如图 1.4，Turab Lookma
+ 课题组提出了一种基于两步机器学习指导的高温铁电钙钛矿材料的筛选方法，从 61506 种未被研究过的钙钛矿组分中快速筛选并实验合成了 6 种高温铁电钙钛矿材料，其中 2 种展现出了极高的居里温度
+
+
+[43]。Rickard Armie
+to 课题组应用机器学习算法预测了 200 万个 Elpasolite 晶体（化学计量 ABC2D6）的形成能，这些候选化学组分包括了元素周期表中几乎所有的主族元素的排列组合[44]。这个机器学习模型只需要 1 万种材料进行学习，就可以将形成能的预测误差降至 0.1 eV/原子。最终，从众多的化学组分中，筛选出了 90 种热力学稳定的 Elpasolite 晶体。
+
+
+Perovskite crystal structure (ABO3)
+
+
+REGRESSION
+
+
+_O-site
+
+
+A_site (Pb/Bi)
+
+
+1200
+
+
+CLASSIEICATION {O|*}900
+
+
+{Me',Me"}
+
+
+{}。
+
+
+600
+
+
+●Desired(+1)
+
+
+atU
+desired (-1)xxNot perovskite
+
+
+300
+
+
+Perovskite
+
+
+B-site (TiMe/Me")
+
+
+BiMe"O3
+
+
+L→Tc(K)
+
+
+BiMe'O3
+
+
+PbTiO3图 1.4 机器学习设计高温铁电钙钛矿示意图。图源于文献[43]。
+
+
+不同于机器学习优化化学组分，即模型的输出是量化一个特定晶体结构中化学组分与目标性质之间的映射，机器学习加速结构预测是区分不同晶体结构。Matthias Scheffler课题组开发了一套基于机器学习符号回归技术的材料描述符生成程序 SISSO，通过分析和学习 576 种实验上合成的 ABX3 型材料，发现了一种物理上可解释的新容忍因子公式来判断钙钛矿的可形成性。相比于传统的容忍因子公式只有 51%左右的判断准确率，新容忍因子公式在钙钛矿可形成性的判断上得到了高达 91%的准确性 [45]。Luca M. Ghiri
+ghelli 等人提出了一种基于机器学习的晶体结构分类方法[46]。该方法使用计算衍射图像作为晶体结构的表示，然后通过构建深度学习神经网络模型对晶体结构进行分类。
+
+
+通过这种方法，研究者们能够成功地对包含 10 万多个模拟晶体结构（包括具有缺陷的晶体结构）的数据集进行自动化分类。这种方法不仅可以对已知的晶体结构进行分类，也可以对新型晶体结构进行分类。随后，该课题组更进一步地开发了基于贝叶斯深度神经网络的晶体结构识别程序 ARISE（图 1.5）[47]。相比于先前的方法，该方法对结构噪声具有很强的鲁棒性，可以识别 100 多种晶体结构，包括单晶结构和多晶结构，甚至可以识别纳米尺度的晶界。
+
+
+尽管机器学习技术在组分优化和结构预测中大放异彩，但是机器学习算法在材料筛选中的应用依然面临着不少挑战，其中最主要的问题是目标性质的材料训练数据不足[48-50]。通常，一项基于实验或第一性原理计算的研究工作只会涉及到少数几种不同的材料。
+
+
+而典型的机器学习模型如果想要取得比较好的效果，至少需要超过 100 种材料的数据来组成训练数据集。对深度学习算法来说，需要的数据量就更大了（从几千到百万不等）。
+
+
+除了数据库和高通量计算，科学文献是材料数据的另一个潜在来源。实际上，大部分科学知识都以文本形式发表。因此，仅仅依靠数据库中的材料数据无法涵盖文献中可用的全部知识[61]。文献中还包含了有关作者解释的数据项之间联系和关系的宝贵信息，这些信息可以为我们提供有关各种材料及其对应的构效关系的详细了解。尽管文献是一个非常有价值的信息来源，但从非结构化文本源中提取我们想要的信息是一个主要的挑战。然而，自然语言处理技术可以利用文本语料库中单词共现的信息，从文献中提取相应的材料数据。因此，文献可能是最大的“数据库”，涵盖了各种材料及其对应的构效关系，而解决这个问题的关键是如何有效地利用自然语言处理技术。A
+ubhav Jai
+ 课题组收集了 330 万份已发表的材料科学专业论文的摘要，并将其输入一个 Word2vec 的机器学习算法中，通过自然语言处理技术分析文献中隐藏的物理化学规律，并在此基础上发现了 7663 种尚未被人们熟知的候选热电材料[62]。事实上，不仅限于热电材料的发现，这一成功案例将启发基于机器学习算法的自然语言处理技术应用于许多其他功能材料的发现，如二维磁性材料、催化剂、钙钛矿太阳能电池等。
+
+
+Active lear
+i
+g cycles
+
+
+Iteratio
+ 3
+
+
+Iteratio
+ 5
+
+
+lteratio
+ 7
+
+
+Surrogate model
+
+
+Update modelSuggest the
+
+
+with 
+ew data
+ext ca
+didate
+
+
+-Objective (u
+k
+ow
+) U
+certai
+ty
+
+
+A Next ca
+didate
+
+
+Measureme
+t a
+d/or
+
+
+calculatio
+ of the ca
+didate
+
+
+u
+
+
+o
+
+
+!
+
+
+!
+
+
+s
+
+
+!
+
+
+
+
+
+
+b
+
+
+o
+
+
+y
+
+
+-Surrogate model
+
+
+Tested samples
+
+
+## 1.5 机器学习势加速材料模拟
+
+
+L
+
+
+a
+
+
+W
+
+
+中国知网https://www.c
+ki.
+et
+
+
+Parameter
+
+
+图 1.6 优化材料性能的主动学习框架。图源于文献[63]。
+
+
+传统的高通量筛选方法在材料发现中可能需要花费大量的时间和资源来制备和测试各种化合物。主动学习方法可以选择最有可能成功的候选材料进行测试，以提高筛选效率和降低成本。具体而言，主动学习通过不断改进的替代模型（机器学习模型）来优化搜索空间。这种方法不需要耗费大量资源进行实验或理论模拟来获得真实值，而是利用替代模型探索候选空间，通过迭代更新模型来确定下一个需要研究的化合物[63]。具体而言，首先我们基于现有数据优化替代模型，然后使用查询函数选择下一个需要与真实结果进行比较的材料（图 1.6），如此往复。在上述迭代过程中，我们一方面需要利用已有知识或信息来优先选择在当前搜索空间中预期性能最好的候选材料，另一方面需要探索未知区域以寻找可能存在更好的候选材料。查询函数会平衡这两方面，以便最大化效率并避免错过最佳候选项。
+
+
+主动学习可以使高通量筛选效率更高，通过迭代采样候选材料，而不需要对整个候选空间进行详尽的搜索。例如，基于贝叶斯优化的闭环框架已被用于识别稳定的多阳离子碘化铅钙钛矿。To
+io Buo
+assisi 课题组仅用 112 个样本（候选空间的 1.8%），就发现了一种比目前性能最优的混合碘-溴化物钙钛矿更稳定的新组分[64]。此外， Zachary W. Ulissi 课题组基于代理模型和主动学习技术来寻找性能优异的电催化剂用于 CO2 还原反应和析氢反应，在这一自动化材料设计框架的指导下，从 1499 种候选金属间化合物中，发现 54 种 CO2 还原性能优异的材料以及 102 种析氢性能优异的材料[65]。这些研究成果显示了主动学习在材料设计领域的巨大潜力。
+
+
+1.5 机器学习势加速材料模拟
+
+
+机器学习加速材料筛选为加速科技创新提供了广阔的前景。然而，材料筛选和设计的过程取决于快速准确的材料模拟技术，这些技术能够可靠地预测材料的性质。传统的材料模拟采用的是基于物理经验得到的解析函数来描述势能，即所谓的经典力场方法，虽然在一定程度能够描述体系原子在较长的时间尺度下的相互作用，但是人为定义的函数形式无法完整描述原子间复杂的多体相互作用。第一性原理计算基于薛定谔方程进行电子自洽计算，没有经验参数的引入，对小体系问题能够准确描述。但是由于计算成本
+
+
+U
+certai
+ty qua
+tificatio
+
+
+
+一Model1
+
+
+High
+
+
+High
+
+
+-Model2
+
+
+varia
+ce
+
+
+varia
+ce
+
+
+u
+
+
+o
+
+
+!
+
+
+1
+
+
+0
+
+
+!
+
+
+p
+
+
+a
+
+
+J
+
+
+d
+
+
+Low varia
+ce Model 3
+
+
+>
+
+
+0
+
+
+Q
+
+
+u
+
+
+o
+
+
+!
+
+
+1
+
+
+0
+
+
+!
+
+
+p
+
+
+a
+
+
+J
+
+
+d
+
+
+Low varia
+ce
+
+
+I
+put
+
+
+I
+put
+
+
+图 1.9 “委员会查询方法”是一种用于估计模型不确定性的方法，特别是对于没有隐含不确定性估计的模型。该方法会训练多个模型，并使用它们之间的（不）一致性来度量模型的不确定性。对于那些具有内在不确定性量化功能的模型，如贝叶斯神经网络或高斯过程模型，可以直接使用它们来检测预测结果的可靠性，并在高度不确定的情况下重新训练模型以提高其预测能力。图源于文献[72]。
+
+
+除了利用“委员会查询”策略来训练多个模型对材料构型进行预测方差的评估，还可以使用单个神经网络进行不确定性估计（比如贝叶斯神经网络和高斯势函数），该种策略相较于查询委员会策略可以极大地节省计算成本。不同于卷积神经网络，贝叶斯神经网络不仅给出了预测结果，还给出了每个预测的不确定性或置信度，这使得它在不确定性问题上有很大的优势[87]。在贝叶斯神经网络中，每个权重和偏置都被看作是一个概率分布，而不是一个确定的值。在训练过程中，网络会学习这些权重和偏置的分布，并在测试时使用这些分布来计算预测结果的不确定性。这种方法可以减少过拟合，并提供更加准确的不确定性估计。高斯势函数直接计算数据中的不确定性，而不需要额外提供任何函数。它通过计算每个预测值的方差来估计预测结果的不确定性。具体来说，对于一个输入的原子结构，高斯势函数可以输出一个原子间相互作用能的预测值和其对应的方差。方差的值越大表示预测结果的不确定性越高，反之亦然[68]。
+
+
+机器学习势的快速发展使得大规模系统的原子模拟能够在更长的时间尺度上进行，从而进一步推动材料筛选和材料模拟的研究（如图 1.10）[88]。近几年，机器学习势被用来预测表面性质[89, 90]、模拟相图[91]、晶体结构搜索[92-94]、缺陷模拟[95]、模拟纳米颗粒和液态材料[96-99]等。机器学习势的精度和主动学习方法的应用，可以可靠地模拟单组分材料和复杂材料的各种相。多个研究团队已经成功展示了机器学习势在无机材料研究中的应用，比如 Bi
+gqi
+g Che
+g 等人利用神经网络势探究了电子结构方法对液态氢相图的影响[100]。通过对包含有 1780 个氢原子的体系进行长达 0.8 纳秒的分子动力学模拟，发现在高于临界温度的情况下，液态氢表现出超临界行为。A
+gelos Michaelides 课题组同样利用神经网络势研究了单层纳米尺度水的第一性原理相图[101]，从中预测了一个全新的水的相，它是固体和液体之间的中间相，以及具有超过电池材料的高电导率的超离子
+
+
+相。
+
+
+## 1.6 本论文的主要研究内容
+
+
+图 1.10 密度泛函理论和机器学习在电子结构预测中的计算时间和可扩展性比较。密度泛函理论显示出近二次可扩展性，而机器学习预测算法显示出完美的线性可扩展性，并且比密度泛函理论快几个数量级。图源于文献[88]。
+
+
+1.6 本论文的主要研究内容
+
+
+从以上分析我们可以看到，基于机器学习的精确预测模型的快速发展，传统的基于物理学的理论模拟方法和机器学习技术开始共存，这标志着一个全新的时代已经到来。
+
+
+这种发展不仅在材料筛选和材料模拟方面展现了巨大的潜力，而且还将带来更多的机遇和挑战。（1）然而，许多机器学习驱动的方法仅在相对简单的基准测试中得到证明，这些方法需要进行更加系统的测试以用于更加实际的应用，比如更加复杂的材料性质，光电、铁电、磁性等。在此过程中，开发针对复杂性质的高效材料表示是关键，材料表示中应该包含更多的物理化学信息。（2）数据匮乏长期制约着机器学习在材料设计和模拟中的应用，主动学习技术可以通过不断的采样来持续优化模型，从而在有限的数据条件下高效地探索化学空间。其中，实现主动学习高效性的核心问题是采样函数的设计以及采样方法的鲁棒性。（3）在机器学习模型中同时实现可解释性和可靠性是必不可少的，但仍然具有挑战性。机器学习可解释性方面，尽管许多集成模型显示出极高的预测准确性，但由于模型的高度复杂性，其参数很难解释。这种复杂性可能限制形成新的假设和理论，以帮助解释为什么模型无法做出特定的预测。反过来，缺乏新的知识会抑制机器学习模型的进一步发展。
+
+
+本论文主要基于机器学习算法、密度泛函理论（De
+sity fu
+ctio
+al theory，DFT）、
+
+
+中国知网https://www.c
+k.
+et
+
+
+## 1.7 参考文献
+
+
+蒙特卡罗（Mo
+te Carlo，MC）模拟和分子动力学（Molecular Dy
+amics，MD）模拟，
+
+
+围绕材料筛选和材料模拟，系统地研究了机器学习技术、材料表示和不确定估计在其中的应用。（1）针对传统的第一性原理计算在复杂体系或者多功能材料设计中研发效率低下的问题，我们结合机器学习算法和第一性原理高通量计算，开发了针对单性质单构型体系和多性质单构型体系的机器学习材料筛选方法。该类方法以目标性质为导向，基于已有的材料数据训练机器学习模型，然后快速预测候选材料的性质并从中筛选出符合目标性质的新材料。并进一步基于数据挖掘算法，给出定量的材料构效关系。我们以有机-无机杂化钙钛矿和铁电光伏钙钛矿为研究对象，利用上述方法，快速筛选出了性能优异的钙钛矿光伏材料，并构建了相应的材料数据库和光伏材料构效关系。并实现了机器学习在复杂性质如铁电极化中的应用。（2）针对材料数据匮乏和机器学习模型缺乏可解释性的问题，我们开发了具有可解释性的主动学习材料筛选框架。该框架将集成学习算法、边缘采样、可解释性机器学习技术和第一性原理高通量计算相结合，可以使我们在数据匮乏和特征维度较高的情况下，高效地搜索化学空间。（3）针对磁性等复杂性质和多样晶体结构，我们基于晶体图论，开发了适用于任意晶体结构的多层材料描述符，该描述符将原子局部环境信息和相应元素性质相结合，实现了机器学习在二维铁磁材料中的优异的预测性能。并利用 SHAP 分析，解释了模型的内在运行机制及其中的物理化学意义。
+
+
+（4）针对集成机器学习势不确定性估计的鲁棒性问题。我们设计了一系列计算实验，验证了集成机器学习势的不确定性估计在晶体结构预测中鲁棒性较差的问题。我们发现不确定性与预测误差在很大程度上不存在关联，且不确定性远远低估了模型的预测误差。
+
+
+需要开发更加先进可靠的不确定性估计方法来加速机器学习模型在晶体结构搜索中的应用。
+
+
+1.7 参考文献
+
+
+[1] Ramprasad R, Batra R, Pila
+ia G, et al. Machi
+e lear
+i
+g i
+ materials i
+formatics: rece
+t applicatio
+s a
+d prospects [J]. 
+pj Comput Mater, 2017, 3 (1) : 54.
+
+
+[2] Butler K T, Davies D W, Cartwright H, et al. Machi
+e lear
+i
+g for molecular a
+d  materials scie
+ce [J]. Nature, 2018, 559 (7715) : 547-55.
+
+
+[3] Artrith N, Butler K T, Coudert F X, et al. Best practices i
+ machi
+e lear
+i
+g for  chemistry [J]. Nat Chem, 2021, 13 (6) : 505-8.
+
+
+[4] Epps R W, Abolhasa
+i M. Moder
+ 
+a
+oscie
+ce: Co
+verge
+ce of AI, robotics, a
+d  colloidal sy
+thesis [J]. App Phys Rev, 2021, 8 (4) : 041316.
+
+
+[5] Hua
+gB, Vo
+ Lilie
+feldO A. Ab i
+itio machi
+e lear
+i
+g i
+ chemical compou
+d space [J]. Chem Rev, 2021, 121 (16) : 10001-36.
+
+
+[6] Choudhary K, Decost B, Che
+ C, et al. Rece
+t adva
+ces a
+d applicatio
+s of deep
+
+
+中国知网https://www.c
+ki.
+et
+
+
+lear
+i
+g methods i
+ materials scie
+ce [J]. 
+pj Comput Mater, 2022, 8 (1) : 59.
+
+
+[7] Mroz A M, Posligua V, Tarzia A, et al. I
+to the U
+k
+ow
+: How Computatio
+ Ca
+ Help  Explore U
+charted Material Space [J]. J Am Chem Soc, 2022, 144 (41) : 18730-43.
+
+
+[8] Oviedo F, Ferres J L, Buo
+assisi T, et al. I
+terpretable a
+d explai
+able machi
+e lear
+i
+g  for materials scie
+ce a
+d chemistry [J]. Acc Mater Res, 2022, 3 (6) : 597-607.
+
+
+[9] Mou T, Pillai H S, Wa
+g S, et al. Bridgi
+g the complexity gap i
+ computatio
+al  heteroge
+eous catalysis with machi
+e lear
+i
+g [J]. Nat Catal, 2023, 6 (2) : 122-36.
+
+
+[10] Che
+g B, Griffiths R R, We
+gert S, et al. Mappi
+g materials a
+d molecules [J]. Acc  Chem Res, 2020, 53 (9) : 1981-91.
+
+
+[11] Zagorac D, Muller H, Ruehl S, et al. Rece
+t developme
+ts i
+ the I
+orga
+ic Crystal  Structure Database: theoretical crystal structure data a
+d related features [J]. J Appl  Crystallogr, 2019, 52 (5) : 918-25.
+
+
+[12] Groom C R, Bru
+o I J, Lightfoot M P, et al. The Cambridge Structural Database [J]. Acta Crystallogr B Struct Sci Cryst E
+g Mater, 2016, 72 (Pt 2) : 171-9.
+
+
+[13] Jai
+ A, O
+g S P, Hautier G, et al. Comme
+tary: The Materials Project: A materials  ge
+ome approach to accelerati
+g materials i
+ovatio
+ [J]. APL Mater, 2013, 1 (1) :
+
+
+011002.
+
+
+[14] Saal J E, Kirkli
+ S, Aykol M, et al. Materials Desig
+ a
+d Discovery with HighThroughput De
+sity Fu
+ctio
+al Theory: The Ope
+ Qua
+tum Materials Database  (OQMD)  [J]. Jom, 2013, 65 (11) : 1501-9.
+
+
+[15] Curtarolo S, Setyawa
+ W, Hart G L W, et al. AFLOW: A
+ automatic framework for  high-throughput materials discovery [J]. Comput Mater Sci, 2012, 58: 218-26.
+
+
+[16] Draxl C, Scheffler M. The NOMAD laboratory: from data shari
+g to artificial  i
+tellige
+ce [J]. J Phys Co
+de
+s Matter, 2019, 2 (3) : 036001.
+
+
+[17] Mou
+et N, Giberti
+i M, Schwaller P, et al. Two-dime
+sio
+al materials from highthroughput computatio
+al exfoliatio
+ of experime
+tally k
+ow
+ compou
+ds [J]. Nat  Na
+otech
+ol, 2018, 13 (3) : 246-52.
+
+
+[18] Rasmusse
+ F A, Thygese
+ K S. Computatio
+al 2D Materials Database: Electro
+ic  Structure of Tra
+sitio
+-Metal Dichalcoge
+ides a
+d Oxides [J]. J Phys Chem C, 2015, 119 (23) : 13169-83.
+
+
+[19] Hippalgao
+kar K, Li Q X, Wa
+g X N, et al. K
+owledge-i
+tegrated machi
+e lear
+i
+g for  materials: lesso
+s from gameplayi
+g a
+d robotics [J]. Nat Rev Mater, 2023: 1-20.
+
+
+[20] Hima
+e
+ L, Jäger M O J, Morooka E V, et al. DScribe: Library of descriptors for  machi
+e lear
+i
+g i
+ materials scie
+ce [J]. Comput Phys Commu
+, 2020, 247: 106949.
+
+
+中国知网https://www.c
+ki.
+et
+
+
+[21] Musil F, Grisafi A, Bartók A P, et al. Physics-i
+spired structural represe
+tatio
+s for
+
+
+molecules a
+d materials [J]. Chem Rev, 2021, 121 (16) : 9759-815.
+
+
+[42] Kaufma
+ K, Vecchio K S. Searchi
+g for high e
+tropy alloys: A machi
+e lear
+i
+g  approach [J]. Acta Mater, 2020, 198: 178-222.
+
+
+[43] Balacha
+dra
+ P V, Kowalski B, Sehirlioglu A, et al. Experime
+tal search for hightemperature ferroelectric perovskites guided by two-step machi
+e lear
+i
+g [J]. Nat  Commu
+, 2018, 9 (1) : 1668.
+
+
+[44] Faber F A, Li
+dmaa A, Vo
+ Lilie
+feld O A, et al. Machi
+e lear
+i
+g e
+ergies of 2 millio
+  elpasolite  (ABC2D6)  crystals [J]. Phys Rev Lett, 2016, 117 (13) : 135502.
+
+
+[45] Bartel C J, Sutto
+ C, Goldsmith B R, et al. New tolera
+ce factor to predict the stability  of perovskite oxides a
+d halides [J]. Sci Adv, 2019, 5 (2) : eaav0693.
+
+
+[46] Ziletti A, Kumar D, Scheffler M, et al. I
+sightful classificatio
+ of crystal structures usi
+g  deep lear
+i
+g [J]. Nat Commu
+, 2018, 9 (1) : 2775.
+
+
+[47] Leitherer A, Ziletti A, Ghiri
+ghelli L M. Robust recog
+itio
+ a
+d exploratory a
+alysis of  crystal structures via Bayesia
+ deep lear
+i
+g [J]. Nat Commu
+, 2021, 12 (1) : 6234.
+
+
+[48] Xu P, Ji X, Li M, et al. Small data machi
+e lear
+i
+g i
+ materials scie
+ce [J]. 
+pj Comput  Mater, 2023, 9 (1) : 42.
+
+
+[49] Se
+dek A D, Ra
+som B, Cubuk E D, et al. Machi
+e lear
+i
+g modeli
+g for accelerated  battery materials desig
+ i
+ the small data regime [J]. Adv E
+ergy Mater, 2022, 12 (31) :
+
+
+2200553.
+
+
+[50] Brow
+ K A, Brittma
+ S, Maccaferri N, et al. Machi
+e lear
+i
+g i
+ 
+a
+oscie
+ce: big data  at small scales [J]. Na
+o Lett, 2019, 20 (1) : 2-10.
+
+
+中国知网https://www.c
+ki.
+et
+
+
+[51] Court C J, Cole J M. Mag
+etic a
+d superco
+ducti
+g phase diagrams a
+d tra
+sitio
+
+
+
+temperatures predicted usi
+g text mi
+i
+g a
+d machi
+e lear
+i
+g [J]. 
+pj Comput Mater, 2020, 6 (1) : 18.
+
+
+[52] Mehr S H M, Crave
+ M, Leo
+ov A I, et al. A u
+iversal system for digitizatio
+ a
+d  automatic executio
+ of the chemical sy
+thesis literature [J]. Scie
+ce, 2020, 370 (6512) : 101-8.
+
+
+[53] Olivetti E A, Cole J M, Kim E, et al. Data-drive
+ materials research e
+abled by 
+atural  la
+guage processi
+g a
+d i
+formatio
+ extractio
+ [J]. Appl Phys Rev, 2020, 7 (4) : 041317.
+
+
+[54] Gupta T, Zaki M, Krish
+a
+ N M A. MatSciBERT: A materials domai
+ la
+guage model  for text mi
+i
+g a
+d i
+formatio
+ extractio
+ [J]. 
+pj Comput Mater, 2022, 8 (1) : 102.
+
+
+[55] Paula A J, Ferreira O P, Souza Filho A G, et al. Machi
+e lear
+i
+g a
+d 
+atural la
+guage  processi
+g e
+able a data-orie
+ted experime
+tal desig
+ approach for produci
+g biochar  a
+d hydrochar from biomass [J]. Chem Mater, 2022, 34 (3) : 979-90.
+
+
+[56] Wa
+g W, Jia
+g X, Tia
+ S, et al. Automated pipeli
+e for superalloy data by text mi
+i
+g [J]. 
+pj Comput Mater, 2022, 8 (1) : 9
+
+
+机器学习算法本质上是基于数据统计规律而非物理化学定律的，其与大数据的结合被称为“第四科学范式”，其在物理、化学和材料领域的应用数量正在以惊人的速度增长[1-10]。通过机器学习，只要有足够的数据和合适的规则发现算法，计算机就能够在没有人工输入的情况下确定所有已知的物理定律（可能还有目前未知的物理定律）。一般来说，机器学习可以分为三大类，即监督学习、非监督学习和强化学习[2]。其中，监督学习是迄今为止材料科学中最广泛的机器学习形式。在实际应用中，我们首先需要准备好材料数据集，数据集主要由包括材料结构、元素等信息的材料表示和目标特性（例如形成能、带隙、力等）组成。在计算机科学中，材料表示和目标特性也可以称为“特征”和“标签”。机器学习模型学习材料表示和目标特性之间对映关系的过程被称为模型训练。
+
+
+通常，我们的目的是利用训练好的机器学习模型来预测材料的目标性质。机器学习算法的优越之处在于通过它我们可以在短时间内绕开复杂、耗时的过程，这个过程可以是实验合成，也可以是求解量子力学方程。理想情况下，只要特征-标签之间的映射关系成立，机器学习算法都可以“学到”。基于此原理，机器学习可以加速高通量材料筛选和材料模拟，从而极大地扩展了化学空间探索的广度和深度。
+
+
+1.2 材料数据
+
+
+机器学习是数据驱动的一项技术，这种方法的成功主要取决于可用数据的数量和质
+
+
+## 1.2 材料数据
+
+
+量，这是材料信息学的主要挑战之一。在过去的二十年中，材料数据库建设飞速发展，例如著名的无机晶体结构数据库 ICSD[11]和剑桥结构数据库 CSD[12]等。这些数据库中包含了数十万基于实验的材料结构信息和部分材料特性信息。这对于机器学习应用来说是不可多得的数据来源。近期，由于材料基因组计划的实施和发展，大量新型的材料数据库涌现，比如著名的 Materials Project[13]、the Ope
+ Qua
+tum Materials Database[14]、 AFLOW[15]、NOMAD[16]等等。大部分材料数据库中的数据都是基于第一性原理计算的结果。基于这些计算材料数据库，很多机器学习研究工作得到了飞速的发展。2018 年开始，一些针对特殊功能材料的数据库开始逐渐建立起来，比如二维材料数据库 Material  Cloud[17]、Computatio
+al 2D Materials Database[18]等等， 这些二维材料数据库提供了数以千计的潜在二维材料的晶体结构，能带结构，热力学稳定性等材料基本性质，这将为机器学习技术在二维材料方面的应用打下坚实的基础。另一个潜在的材料数据来源则是科技文献，甚至可以说文献就是最大的材料数据库。而我们需要做的是如何从结构各异的文献文本中提取出所需要的数据。在这方面，基于机器学习算法的文本挖掘技术和自然语言处理技术为此提供了一条极
+具潜力的途径。这些材料数据库积累了大约 103到 106的数量级的材料（如图 1.1a）[19]。
+
+
+a  Number of materials i
+ ope
+-source databases
+
+
+b Sparsity of data i
+ a typical materials database
+
+
+10']口ICSD (experime
+ts)
+
+
+oHTEM (experime
+ts)
+
+
+司
+
+
+x AtomWork-Adva
+ced (literature)
+
+
+Oxidatio
+ state
+
+
++OQMD(theory)
+
+
+s
+
+
+p
+
+
+e
+
+
+!
+
+
+u
+
+
+a
+
+
+r
+
+
+e
+
+
+w
+
+
+f
+
+
+o
+
+
+s
+
+
+a
+
+
+q
+
+
+u
+
+
+
+
+
+
+N104
+
+
+7:
+
+
+20想
+
+
+4
+
+
+1
+
+
+o李利
+
+
+Y
+
+
+T
+
+
+上
+
+
+10'
+
+
+@JARVIS-DFT(theory)
+
+
+A Materials Project (theory)10-=NOMAD(theory)
+
+
+a
+
+
+
+
+
+
+d
+
+
+r
+
+
+o
+
+
+b
+
+
+o
+
+
+t
+
+
+i
+
+
+c
+
+
+s
+
+
+G
+
+
+a
+
+
+m
+
+
+e
+
+
+p
+
+
+l
+
+
+a
+
+
+y
+
+
+i
+
+
+
+
+
+
+g
+
+
+Z
+
+
+l
+
+
+a
+
+
+q
+
+
+w
+
+
+
+
+
+
+u
+
+
+s
+
+
+!
+
+
+w
+
+
+o
+
+
+1
+
+
+V4041400
+
+
+0
+
+
+王
+
+
+-2
+
+
+80
+
+
+60正
+
+
+白
+
+
+6
+
+
+100-
+
+
+Spacegroup 
+umber
+
+
+图 1.1（a）开源无机材料数据库的发展，包括理论模拟数据和实验数据。（b）基于化学元素和结构，将开源材料数据库（Materials Project）中的所有材料数据进行可视化统计分析。每种材料均以化学计量学表示，由阳离子和阴离子的组合构成，颜色映射表示元素的氧化态，点的大小表示数据库中具有特定的原子序数、空间群和氧化态组合的材料数量。图源于文献[19]。
+
+
+图 1.1b
+
+
+101970198019902000
+
+
+中国知网https://www.c
+ki.
+et o9666969
+
+
+Year
+
+
+201020202030050100150200
+
+
+显示了 Materials Project 数据库中数据条目的结构复杂性和化学复杂性统计结果。该图表明许多化学-结构参数空间仍未被探索。为了填补材料领域的知识空白，我们需要整合不同的数据库和现有文献，增加数据库的深度和完整性（例如计算或测量每
+
+
+## 1.3 材料表示
+
+
+种材料的更多性质），提高上传数据的适应性和便利性（例如将时间相关的数据、材料特性数据库或来自多个用户的数据进行集成）。
+
+
+1.3 材料表示
+
+
+在材料科学中，机器学习的另一个关键因素是材料表示[20]。材料表示是对材料的数学描述，用于将材料的信息转化为机器学习算法可以处理的形式，通常被称为特征或者描述符[21]。因此，设计出高效、准确、稳定和可解释的材料表示模型至关重要。为了达到这个目的，需要遵循一些基本规则。首先，材料表示模型需要具备不变性，考虑体系的所有对称性，包括旋转、平移和反演不变性。这可以确保材料表示具有不变性，不受不同角度和位置的影响，同时避免需要更多的训练数据。其次，材料表示模型需要具有唯一性，以确保每个材料都具有独特的特征。这有助于避免材料的重复和混淆。第三，材料表示模型需要具有稳定性，能够准确地描述材料之间的差异和相似之处。它应该能够对不同的材料进行区分，同时对于相似的材料应该具有相似的材料表示。最后，具有可解释性的材料表示可以帮助研究者理解机器学习算法的预测结果背后的原因，并理解材料的设计原则[22]。
+
+
+材料设计中最常见的材料表示模型是由基本元素性质组成的特征矢量，主要包括原子序数、原子半径、价电子数等基本元素信息。对于总能、带隙等简单性质，这样的特征矢量表示模型是有效的，但其在复杂性质和材料中具有很大的局限性[23, 24]。径向分布函数是材料科学中常用的材料表示方法之一，可以描述原子或离子在材料中的空间分布
+
+
+[25]。径向分布函数可以通过统计某个原子或离子周围其他原子或离子的密度分布来获得。
+
+
+实空间中的材料特征，无法有效地描述周期性材料中的性质（例如来自倒空间中色散的非局部特征）。以性质标记的材料片段是一种考虑晶体结构周期性的材料表示模型。这种模型将晶体结构分解为一系列的以原子中心的 Voro
+oi-Dirichlet 多面体，并利用这些多面体中的化学键信息构建一个图形结构[30]。这个图形结构是一个有向图，其中节点表示多面体，边表示多面体之间的相邻关系。这种表示模型不仅考虑了原子之间的局部相互作用，还包括了晶体结构的周期性信息（图 1.2c）。除了人为地构建材料表示模型来描述材料，机器学习中的生成模型可以对材料进行自动编码。例如，变分自动编码器（图
+
+
+1.2d）包括两个深度神经网络，即编码器和解码器[31]。编码器将材料的晶体结构映射到低维连续向量空间，而解码器则将低维向量映射回材料的晶体结构。
+
+
+除了基于物理原理来构建材料表示模型，一些算法也可以自动构建材料表示模型。
+
+
+解决此问题最直接的想法是利用高通量计算或实验来产生所需的数据。一个高通量计算的工作通常可以产生几百到几千不等的材料数据，从数据量上来说基本可以满足训练数据集的数据需求。基于第一性原理的高通量计算也确实可以大量获得例如形成能、带隙等比较容易计算的材料性质。但是即便如此，动则耗费上万计算机时的高通量计算仍旧非常昂贵，更不用说高通量实验了。因此，我们不可能每次都利用高通量计算或实验来产生足够规模的数据集，尤其是对于像磁性这样复杂的材料性质。为了解决这个问题，研究人员将自然语言处理[51-56]、主动学习[57-60]等技术引入到材料筛选中来。
+
+
+I
+put structure
+
+
+Materials represe
+tatio
+
+
+
+Classificatio
+ model
+
+
+Predictio
+
+
+
+S
+ey o。
+
+
+Bayesia
+ 
+eural 
+etwork
+
+
+Eleme
+tal solids
+
+
+Bi
+aries
+
+
+Ter
+aries
+
+
+Two-dime
+sio
+al materialsNa
+otubes
+
+
+Face-ce
+tered Body-ce
+teredRock saltCsCI
+
+
+cubic
+
+
+0900器号Perovskite店
+
+
+Cubic
+
+
+BN
+
+
+* Bayesia
+ u
+certai
+ty
+
+
+<p>
+
+
+Averaged SOAP vector
+
+
+一* Materials class predictio
+
+
+
+Quater
+aries
+
+
+0!0o。zoMo5z GraphitePicsphorusLI2CrB
+
+
+Ti2CO2
+
+
+Two-dime
+sio
+al maps
+
+
+Slab a
+alysis
+
+
+Extract local regio
+s
+
+
+DECSOAP)modelClassificatio
+
+
+
+Classificatio
+ probability Bayesia
+ u
+certai
+ty
+
+
+一Descriptor of
+
+
+box (0,0)
+
+
+→日>
+
+
+Box(0,1)DecitororBayesi
+etworkPixel (0,1)-
+
+
+.
+
+
+.
+
+
+.
+
+
+Pixel (0,0)
+
+
+Three-dime
+sio
+al maps
+
+
+Bulk a
+alysis
+
+
+Classificatio
+ probabilityBayesia
+ u
+certai
+ty
+
+
+.
+
+
+.
+
+
+.
+
+
+Slab a
+alysis Slab a
+alysis
+
+
+中国知网https://www.c
+ki.
+et
+
+
+33888888868
+
+
+pmhar,
+
+
+图 1.5 ARISE（人工智能晶体结构识别）示意图。（a-d）单晶分类模型的预测流程图。（e）训练集中包含的晶体初始结构。（f-m）多晶分类框架中的跨步式模式，用于层状材料和块体材料的晶体结构识别。图源于文献[47]。
+
+
+高，且受限于计算硬件的发展，只能处理一些较小的体系以及较小的时间尺度。机器学习方法的兴起被应用于构建势函数[66-71]，如图 1.7 所示，机器学习势是解决材料科学中计算挑战问题的一种有前途的方法，这些问题无法通过传统的经典力场或者计算量大的从头算分子动力学模拟解决。而在众多的机器学习方法中，人工神经网络势函数受到了广泛的关注[72]。
+
+
+图 1.7 模拟方法总结。包括经典力场方法、从头算方法和机器学习势方法三者之间的对比。图源于文献[72]。
+
+
+机器学习势函数的基本思想是利用从头算数据拟合经典力场和分析原子间相互作用。1992 年，Ercolessi 和 Adam 发现通过拟合大量数据，可以克服复杂函数解析形式的困难，从而构建出与从头算方法相当精度的势函数[73]。随后的 1995 年，Bla
+k 等人提出使用通用的神经网络代替预定义的解析函数[74]。Lore
+z 等人则进一步采用神经网络拟合分子间相互作用[75]。2007 年，Behler 和 Parri
+ello 提出了适用于高维体系的高维神经网络势函数[76]。高维神经网络势函数是一种原子势。原子势是基于体系每个原子的局域化学环境来拟合体系的相关性质

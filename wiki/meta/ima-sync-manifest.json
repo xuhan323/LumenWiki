@@ -1,0 +1,36 @@
+{
+  "manifest_version": "1.0",
+  "created": "2026-07-07",
+  "description": "IMA知识库 → LumenWiki 同步清单",
+  "knowledge_bases": {
+    "7449718548338635": {
+      "name": "会议报告",
+      "folders": {
+        "folder_7480068523703440": {
+          "name": "周工作总结",
+          "total_items": 34,
+          "processed": 34,
+          "raw_dir": "raw/ima/周工作总结/",
+          "source_pages": 9
+        }
+      }
+    },
+    "0019c81d71c01bbf": {
+      "name": "xh的知识库",
+      "folders": {
+        "folder_7480068985075868": {
+          "name": "机器学习材料文献",
+          "total_items": 14,
+          "processed": 14,
+          "raw_dir": "raw/ima/机器学习材料文献/",
+          "source_pages": 14
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_raw_files": 48,
+    "total_source_pages": 23,
+    "sync_date": "2026-07-07"
+  }
+}
